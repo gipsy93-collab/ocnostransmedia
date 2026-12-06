@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { Map as MapIcon, ChevronLeft, ArrowRight } from 'lucide-react';
 import MindMapViewer from '../MindMapViewer';
+import { getOrBuildFaithfulMapa } from '../../utils/mindMapBuilder';
 
 interface MapaBlockProps {
   narrative: any;
@@ -9,7 +10,7 @@ interface MapaBlockProps {
 }
 
 export default function MapaBlock({ narrative, navigateTo, navigateBackward }: MapaBlockProps) {
-  const mapa = narrative?.mapa || narrative?.blocks?.mapa;
+  const mapa = getOrBuildFaithfulMapa(narrative);
 
   if (!mapa) return null;
 
@@ -82,7 +83,8 @@ export default function MapaBlock({ narrative, navigateTo, navigateBackward }: M
             contextData={{
               glossary: allGlossary,
               authors: narrative?.metadata?.authors,
-              metadata: narrative?.metadata
+              metadata: narrative?.metadata,
+              narrative,
             }}
           />
         </div>

@@ -32,6 +32,7 @@ import OcnosLogo from './OcnosLogo';
 import JuegoBlock from './blocks/JuegoBlock';
 import MapaBlock from './blocks/MapaBlock';
 import DeepDives from './blocks/DeepDives';
+import { getOrBuildFaithfulMapa } from '../utils/mindMapBuilder';
 
 interface Props {
   narrative: Narrative;
@@ -105,7 +106,7 @@ export default function MulticaminoEngine({ narrative, onBack, initialBlock }: P
     if (narrative?.blocks?.juegos && narrative.blocks.juegos.length > 0) {
       blocks.push('juego');
     }
-    if (narrative?.mapa || narrative?.blocks?.mapa) {
+    if (getOrBuildFaithfulMapa(narrative)) {
       blocks.push('mapa');
     }
     blocks.push('reflexion');
